@@ -1,0 +1,51 @@
+<div class="min-h-screen bg-gray-100 flex items-center justify-center p-6">
+  <div class="bg-white shadow-xl rounded-2xl p-8 w-full max-w-xl">
+
+    <h2 class="text-2xl font-bold mb-6 text-gray-800">
+      Procesar Solicitud
+    </h2>
+
+    <textarea [value]="content()" [disabled]="loading()" (input)="content.set($any($event.target).value)" rows="5"
+      class="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+      placeholder="Escribe algo para procesar">
+    </textarea>
+
+    <button (click)="sendRequest()" [disabled]="loading() || !content().trim()"
+      class="mt-4 w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition disabled:opacity-50">
+      Enviar
+    </button>
+
+    @if (loading()) {
+    <div class="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-lg flex items-center gap-3 text-blue-700">
+      <div class="animate-spin rounded-full h-6 w-6 border-b-2 border-blue-600"></div>
+      <span class="font-medium">Procesando con IA, por favor espera...</span>
+    </div>
+    }
+
+    @if (error()) {
+    <div class="text-red-500 mt-4">
+      {{ error() }}
+    </div>
+    }
+
+    @if (response()) {
+    <div class="mt-6 p-4 bg-gray-50 rounded-lg border">
+      <h3 class="font-semibold text-gray-700 mb-2">Resultado</h3>
+
+      <p>
+        <strong>Estado:</strong>
+        <span [ngClass]="response()?.status | requestStatusColor">
+          {{ response()?.status | requestStatus }}
+        </span>
+      </p>
+
+      @if (response()?.status === 'COMPLETED') {
+      <p class="mt-2">
+        <strong>Resultado:</strong> {{ response()?.result }}
+      </p>
+      }
+    </div>
+    }
+
+  </div>
+</div>
